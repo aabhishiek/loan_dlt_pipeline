@@ -1,0 +1,38 @@
+{
+    "id": "dlt_loan_pipeline",
+    "clusters": [
+        {
+            "label": "default",
+            "num_workers": 1
+        }
+    ],
+    "development": true,
+    "continuous": false,
+    "channel": "CURRENT",
+    "edition": "ADVANCED",
+    "photon": false,
+    "libraries": [
+        {
+            "file": {
+                "path": "app/bronze.py"
+            }
+        },
+        {
+            "file": {
+                "path": "app/silver.py"
+            }
+        },
+        {
+            "file": {
+                "path": "app/gold.py"
+            }
+        }
+    ],
+    "name": "Loan_Processing_Pipeline",
+    "storage": "dbfs:/pipelines/loan_processing",
+    "configuration": {
+        "pipeline.landing_path_disbursement": "/FileStore/tables/dlt_landing/disbursements.csv",
+        "pipeline.landing_path_receipt": "/FileStore/tables/dlt_landing/receipts.csv"
+    },
+    "target": "loan_analytics_gold"
+}
